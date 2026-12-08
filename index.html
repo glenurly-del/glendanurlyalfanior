@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Geopolitik & Sejarah: Filipina Pasca-Perang Dingin (1991–2026)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tipografi Arsip Kolonial & Mesin Tik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: {
+                light: '#f7efe0',
+                DEFAULT: '#efe2c6',
+                dark: '#dfcca3',
+                deep: '#c7ae7e'
+              },
+              ink: {
+                DEFAULT: '#2b1d12',
+                muted: '#4d3726',
+                faded: '#6e533e'
+              },
+              colonial: {
+                maroon: '#7a1c1c',
+                maroonDark: '#541111',
+                brass: '#b8860b',
+                brassLight: '#d4af37',
+                iron: '#3f3832'
+              }
+            },
+            fontFamily: {
+              display: ['Cinzel', 'Georgia', 'serif'],
+              body: ['Crimson Text', 'Georgia', 'serif'],
+              stamp: ['Special Elite', 'Courier New', 'monospace']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* Dasar Kertas Perkamen Kolonial (Tetap rapi walau offline) */
+    body {
+      background-color: #efe2c6;
+      color: #2b1d12;
+      font-family: 'Crimson Text', Georgia, serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 249, 236, 0.75) 0%, rgba(199, 174, 126, 0.45) 100%),
+        repeating-linear-gradient(0deg, rgba(43, 29, 18, 0.03) 0px, rgba(43, 29, 18, 0.03) 1px, transparent 1px, transparent 4px);
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .font-body { font-family: 'Crimson Text', Georgia, serif; }
+    .font-stamp { font-family: 'Special Elite', 'Courier New', monospace; }
+
+    /* Bingkai Dokumen Kolonial */
+    .colonial-frame {
+      border: 2px solid #3f3832;
+      box-shadow:
+        inset 0 0 0 4px #f7efe0,
+        inset 0 0 0 6px #7a1c1c,
+        0 10px 24px rgba(43, 29, 18, 0.22);
+      background-color: #f7efe0;
+    }
+
+    /* Kartu Arsip */
+    .archive-card {
+      border: 1.5px solid #6e533e;
+      background: linear-gradient(150deg, #faf3e6 0%, #ead9b7 100%);
+      box-shadow: 4px 4px 0px #3f3832;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .archive-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #7a1c1c;
+      border-color: #7a1c1c;
+    }
+
+    /* Stempel Resmi Arsip */
+    .red-stamp {
+      font-family: 'Special Elite', 'Courier New', monospace;
+      color: #7a1c1c;
+      border: 2.5px solid #7a1c1c;
+      padding: 0.2rem 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transform: rotate(-2deg);
+      display: inline-block;
+      background: rgba(122, 28, 28, 0.06);
+    }
+
+    /* Garis Pemisah Ornamen */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #7a1c1c;
+      margin: 1.75rem 0;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1.5px solid #6e533e;
+    }
+    .ornament-divider span {
+      padding: 0 1rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    /* Kotak Node Bagan Interaktif */
+    .diagram-node {
+      border: 2px solid #3f3832;
+      background: linear-gradient(180deg, #fbf5e8 0%, #ead8b3 100%);
+      box-shadow: 3px 3px 0px #2b1d12;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .diagram-node:hover {
+      border-color: #7a1c1c;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #7a1c1c;
+    }
+    .diagram-node.is-active {
+      border-color: #7a1c1c;
+      background: linear-gradient(180deg, #7a1c1c 0%, #541111 100%);
+      color: #f7efe0;
+      box-shadow: 4px 4px 0px #b8860b;
+    }
+    .diagram-node.is-active .node-muted {
+      color: #efe2c6;
+    }
+
+    /* Navigasi Tab Utama */
+    .tab-btn {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.is-active {
+      background-color: #7a1c1c;
+      color: #f7efe0;
+      border-color: #7a1c1c;
+      box-shadow: 3px 3px 0px #2b1d12;
+    }
+    .tab-btn.is-active .tab-badge {
+      background-color: #f7efe0;
+      color: #7a1c1c;
+    }
+
+    /* Panel Halaman */
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.35s ease-out;
+    }
+    .page-section.is-active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Foto Sepia Arsip */
+    .sepia-plate {
+      filter: sepia(0.65) contrast(1.06);
+      border: 3px solid #2b1d12;
+      background: #2b1d12;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#7a1c1c] selection:text-[#f7efe0]">
+
+  <!-- BILAH ATAS: STATUS ARSIP & TOMBOL SUARA -->
+  <div class="sticky top-0 z-40 bg-[#2b1d12] text-[#f7efe0] border-b-2 border-[#b8860b] shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-stamp tracking-wider">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#d4af37] animate-pulse"></span>
+        <span>ARSIP SEJARAH • REPUBLIK FILIPINA (1991–2026)</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-sound-toggle" class="px-3 py-1.5 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] border border-[#d4af37] transition flex items-center gap-1.5 text-xs font-bold shadow cursor-pointer">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-text">Suara: ON</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER UTAMA & MENU NAVIGASI 4 BAGIAN -->
+  <header class="max-w-6xl mx-auto px-4 pt-6 pb-4">
+    <div class="colonial-frame rounded-lg p-6 sm:p-9 relative">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b-2 border-[#2b1d12]/20 pb-5 mb-5">
+        <div>
+          <div class="red-stamp text-xs sm:text-sm mb-2.5">
+            DOKUMEN KLASIFIKASI SEJARAH • NO. REG: PH-1991-2026
+          </div>
+          <p class="font-stamp text-xs sm:text-sm text-[#4d3726] uppercase tracking-widest">
+            Kajian Geopolitik Asia Tenggara &amp; Warisan Kolonialisme
+          </p>
+        </div>
+
+        <!-- Identitas Penyusun -->
+        <div class="bg-[#efe2c6] border-2 border-[#7a1c1c] rounded px-4 py-3 shadow-sm text-left md:text-right">
+          <p class="text-xs font-stamp uppercase text-[#7a1c1c] tracking-wider">Disusun &amp; Dikurasi Oleh:</p>
+          <p class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Glenda Nurly Alfanior</p>
+          <p class="font-stamp text-xs sm:text-sm text-[#4d3726] font-semibold">Kelas XII-7 • Sejarah Kontemporer</p>
+        </div>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#2b1d12] leading-tight tracking-wide mb-3">
+        ARSIP GEOPOLITIK &amp; SEJARAH: <span class="text-[#7a1c1c]">FILIPINA PASCA-PERANG DINGIN</span> (1991–2026)
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#4d3726] leading-relaxed max-w-4xl">
+        Menelusuri bagaimana berakhirnya Perang Dingin pada tahun 1991 mengakhiri era pangkalan militer permanen warisan kolonial Amerika Serikat di Teluk Subic dan Clark, sekaligus membuka babak baru ketergantungan ekonomi, dinamika demokrasi, dan perebutan pengaruh maritim di Laut Filipina Barat hingga tahun 2026.
+      </p>
+
+      <!-- Navigasi Tab 4 Bagian (Menggunakan data-target agar 100% responsif) -->
+      <nav aria-label="Navigasi Bab Arsip" class="mt-7 pt-5 border-t-2 border-[#2b1d12]/20">
+        <p class="text-xs font-stamp uppercase text-[#6e533e] mb-3 tracking-wider">
+          Pilih Lembar Arsip Sejarah (Klik untuk berpindah bagian):
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" data-tab="beranda" class="tab-btn is-active text-left p-3.5 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] text-[#2b1d12] flex items-start gap-3">
+            <span class="tab-badge font-display font-bold text-base bg-[#2b1d12] text-[#f7efe0] w-7 h-7 rounded flex items-center justify-center shrink-0">I</span>
+            <div>
+              <div class="font-display font-bold text-sm">Beranda &amp; Bagan</div>
+              <div class="text-xs opacity-85">Akar Kolonial &amp; Linimasa</div>
+            </div>
+          </button>
+
+          <button type="button" data-tab="dampak" class="tab-btn text-left p-3.5 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] flex items-start gap-3">
+            <span class="tab-badge font-display font-bold text-base bg-[#2b1d12] text-[#f7efe0] w-7 h-7 rounded flex items-center justify-center shrink-0">II</span>
+            <div>
+              <div class="font-display font-bold text-sm">Dampak 1991–2026</div>
+              <div class="text-xs opacity-85">Bagan Kausal &amp; Grafik Data</div>
+            </div>
+          </button>
+
+          <button type="button" data-tab="tokoh-kasus" class="tab-btn text-left p-3.5 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] flex items-start gap-3">
+            <span class="tab-badge font-display font-bold text-base bg-[#2b1d12] text-[#f7efe0] w-7 h-7 rounded flex items-center justify-center shrink-0">III</span>
+            <div>
+              <div class="font-display font-bold text-sm">Tokoh &amp; Contoh Kasus</div>
+              <div class="text-xs opacity-85">6 Tokoh Kunci &amp; 4 Studi Kasus</div>
+            </div>
+          </button>
+
+          <button type="button" data-tab="dokumentasi-kuis" class="tab-btn text-left p-3.5 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] flex items-start gap-3">
+            <span class="tab-badge font-display font-bold text-base bg-[#2b1d12] text-[#f7efe0] w-7 h-7 rounded flex items-center justify-center shrink-0">IV</span>
+            <div>
+              <div class="font-display font-bold text-sm">Dokumentasi &amp; Kuis</div>
+              <div class="text-xs opacity-85">5 Arsip Foto &amp; 10 Soal Kuis</div>
+            </div>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-6xl mx-auto px-4 py-5">
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN I: BERANDA, BAGAN ALUR KOLONIAL & LINIMASA 1991-2026         -->
+    <!-- =================================================================== -->
+    <section id="section-beranda" class="page-section is-active space-y-7">
+      <div class="colonial-frame rounded-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c]">
+            Bab I: Rantai Sejarah &amp; Bagan Transisi Kolonial ke Pasca-Perang Dingin
+          </h2>
+          <span class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1 rounded">BAGAN ARSIP I</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4d3726] leading-relaxed mb-6">
+          Posisi geopolitik Filipina pada tahun <strong>1991 hingga 2026</strong> tidak lahir di ruang hampa. Selama lebih dari empat abad, penjajahan Spanyol dan Amerika Serikat mewariskan struktur penguasaan tanah feodal, sistem pendidikan berbahasa Inggris, serta jaringan pangkalan militer raksasa yang menentukan arah kebijakan Filipina setelah Perang Dingin usai.
+        </p>
+
+        <!-- BAGAN 1: DIAGRAM ALUR INTERAKTIF -->
+        <div class="bg-[#efe2c6] border-2 border-[#2b1d12]/60 rounded-lg p-4 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-[#2b1d12]/20 pb-3">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#2b1d12]">
+                Bagan 1.1: Alur Transformasi Kolonial Menuju Era Pasca-Perang Dingin
+              </h3>
+              <p class="text-xs sm:text-sm text-[#4d3726]">
+                Ketuk salah satu kotak pada bagan di bawah ini untuk membuka catatan analisis sejarahnya.
+              </p>
+            </div>
+            <span class="red-stamp text-[11px]">BAGAN INTERAKTIF</span>
+          </div>
+
+          <!-- Tingkat 1: Akar Kolonial -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button type="button" data-flow="0" class="diagram-node is-active rounded-lg p-4 text-center w-full">
+              <div class="font-stamp text-[11px] uppercase tracking-wider opacity-85">Tahap 1A • 1565–1898</div>
+              <div class="font-display font-bold text-base sm:text-lg mt-0.5">Penjajahan Kolonial Spanyol</div>
+              <div class="node-muted text-xs text-[#4d3726] mt-1">Sistem Hacienda, Feodalisme &amp; Oligarki Tuan Tanah</div>
+            </button>
+
+            <button type="button" data-flow="1" class="diagram-node rounded-lg p-4 text-center w-full">
+              <div class="font-stamp text-[11px] uppercase tracking-wider text-[#7a1c1c]">Tahap 1B • 1898–1946</div>
+              <div class="font-display font-bold text-base sm:text-lg mt-0.5">Kolonialisme Amerika Serikat</div>
+              <div class="node-muted text-xs text-[#4d3726] mt-1">Pendidikan Bahasa Inggris &amp; Basis Strategis Pasifik</div>
+            </button>
+          </div>
+
+          <div class="text-center my-2 text-[#7a1c1c] font-display font-bold text-sm sm:text-base">
+            ▼ &nbsp; BERMUARA PADA ERA PERANG DINGIN &nbsp; ▼
+          </div>
+
+          <!-- Tingkat 2: Benteng Pangkalan -->
+          <div class="max-w-2xl mx-auto">
+            <button type="button" data-flow="2" class="diagram-node rounded-lg p-4 text-center w-full">
+              <div class="font-stamp text-[11px] uppercase tracking-wider text-[#7a1c1c]">Tahap 2 • 1947–1991</div>
+              <div class="font-display font-bold text-base sm:text-lg mt-0.5">Pangkalan Militer Subic Bay &amp; Clark Air Base</div>
+              <div class="node-muted text-xs text-[#4d3726] mt-1">Payung Keamanan Anti-Komunis &amp; Ketergantungan Bantuan AS</div>
+            </button>
+          </div>
+
+          <div class="text-center my-2 text-[#7a1c1c] font-display font-bold text-sm sm:text-base">
+            ▼ &nbsp; RUNTUHNYA UNI SOVIET &amp; LETUSAN GUNUNG PINATUBO &nbsp; ▼
+          </div>
+
+          <!-- Tingkat 3: Titik Balik 1991 -->
+          <div class="max-w-2xl mx-auto">
+            <button type="button" data-flow="3" class="diagram-node rounded-lg p-4 text-center w-full">
+              <div class="font-stamp text-[11px] uppercase tracking-wider text-[#7a1c1c]">Tahap 3 • 16 September 1991</div>
+              <div class="font-display font-bold text-base sm:text-lg mt-0.5">Titik Balik: Penolakan Senat Filipina (Suara 12–11)</div>
+              <div class="node-muted text-xs text-[#4d3726] mt-1">Berakhirnya Pangkalan Permanen Asing Pertama Kali Sejak 1898</div>
+            </button>
+          </div>
+
+          <div class="text-center my-2 text-[#7a1c1c] font-display font-bold text-sm sm:text-base">
+            ▼ &nbsp; MELAHIRKAN 4 JALUR DAMPAK (1991–2026) &nbsp; ▼
+          </div>
+
+          <!-- Tingkat 4: 4 Cabang Dampak -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" data-flow="4" class="diagram-node rounded-lg p-3 text-center w-full">
+              <div class="font-stamp text-[10px] text-[#7a1c1c]">JALUR I • PERTAHANAN</div>
+              <div class="font-display font-bold text-sm mt-1">Kekosongan Laut → VFA &amp; 9 Situs EDCA</div>
+            </button>
+            <button type="button" data-flow="5" class="diagram-node rounded-lg p-3 text-center w-full">
+              <div class="font-stamp text-[10px] text-[#7a1c1c]">JALUR II • POLITIK</div>
+              <div class="font-display font-bold text-sm mt-1">Demokrasi 1987 &amp; Dinasti Klan Lokal</div>
+            </button>
+            <button type="button" data-flow="6" class="diagram-node rounded-lg p-3 text-center w-full">
+              <div class="font-stamp text-[10px] text-[#7a1c1c]">JALUR III • EKONOMI</div>
+              <div class="font-display font-bold text-sm mt-1">Zona Freeport, BPO Inggris &amp; OFW</div>
+            </button>
+            <button type="button" data-flow="7" class="diagram-node rounded-lg p-3 text-center w-full">
+              <div class="font-stamp text-[10px] text-[#7a1c1c]">JALUR IV • MARITIM</div>
+              <div class="font-display font-bold text-sm mt-1">Arbitrase 2016 &amp; Rantai Pulau Pertama</div>
+            </button>
+          </div>
+
+          <!-- Kotak Detail Node Bagan -->
+          <div id="flow-detail-panel" class="mt-4 p-4 rounded bg-[#f7efe0] border-l-4 border-[#7a1c1c] text-sm sm:text-base text-[#2b1d12] leading-relaxed">
+          </div>
+        </div>
+
+        <div class="ornament-divider"><span>❖ LINIMASA INTERAKTIF 1991–2026 ❖</span></div>
+
+        <!-- Linimasa 4 Periode -->
+        <div>
+          <p class="text-sm sm:text-base text-[#4d3726] mb-3">
+            Klik periode waktu di bawah ini untuk membaca kronologi perkembangan Filipina:
+          </p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <button type="button" data-timeline="0" class="tl-btn p-3 rounded-lg border-2 border-[#7a1c1c] bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              1991 – 1998<br /><span class="font-body font-normal text-xs">Penutupan Pangkalan</span>
+            </button>
+            <button type="button" data-timeline="1" class="tl-btn p-3 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] font-display font-bold text-sm cursor-pointer">
+              1999 – 2010<br /><span class="font-body font-normal text-xs">VFA &amp; Kebangkitan BPO</span>
+            </button>
+            <button type="button" data-timeline="2" class="tl-btn p-3 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] font-display font-bold text-sm cursor-pointer">
+              2011 – 2022<br /><span class="font-body font-normal text-xs">Arbitrase &amp; Poros Duterte</span>
+            </button>
+            <button type="button" data-timeline="3" class="tl-btn p-3 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] font-display font-bold text-sm cursor-pointer">
+              2023 – 2026<br /><span class="font-body font-normal text-xs">EDCA &amp; Indo-Pasifik</span>
+            </button>
+          </div>
+
+          <div id="timeline-panel" class="bg-[#efe2c6] border-2 border-[#2b1d12]/50 rounded-lg p-5 sm:p-6"></div>
+        </div>
+
+        <!-- Tombol Lanjut ke Bab II -->
+        <div class="mt-7 pt-4 border-t border-[#2b1d12]/20 flex justify-end">
+          <button type="button" data-tab="dampak" class="px-5 py-2.5 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-sm shadow cursor-pointer">
+            Lanjut ke Bab II: Dampak &amp; Bagan Kausal →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN II: DAMPAK 1991-2026, BAGAN KAUSALITAS & GRAFIK              -->
+    <!-- =================================================================== -->
+    <section id="section-dampak" class="page-section space-y-7">
+      <div class="colonial-frame rounded-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c]">
+            Bab II: Analisis Dampak &amp; Bagan Kausalitas (1991–2026)
+          </h2>
+          <span class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1 rounded">4 SEKTOR &amp; GRAFIK DATA</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4d3726] leading-relaxed mb-6">
+          Berakhirnya Perang Dingin mengubah posisi Filipina dari benteng terdepan blok Barat menjadi negara kepulauan yang harus membangun kemandirian pertahanan, merestrukturisasi ekonomi pasca-pangkalan, serta menghadapi persaingan geopolitik baru di Indo-Pasifik.
+        </p>
+
+        <!-- BAGAN 2: MATRIKS SEBAB-AKIBAT 3 KOLOM -->
+        <div class="bg-[#efe2c6] border-2 border-[#2b1d12]/60 rounded-lg p-4 sm:p-6 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-[#2b1d12]/20 pb-3">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#2b1d12]">
+                Bagan 2.1: Matriks Sebab-Akibat Penutupan Pangkalan Asing (1991 → 2026)
+              </h3>
+              <p class="text-xs sm:text-sm text-[#4d3726]">
+                Rantai hubungan antara guncangan awal 1991, respons kebijakan nasional, dan kondisi terkini tahun 2026.
+              </p>
+            </div>
+            <span class="font-stamp text-xs bg-[#7a1c1c] text-[#f7efe0] px-2.5 py-1 rounded">SKEMA KAUSALITAS</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-[#f7efe0] border border-[#2b1d12]/40 rounded-lg p-4">
+              <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-2">KOLOM A • PEMICU AWAL (1991–1992)</div>
+              <div class="space-y-2.5 text-sm">
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>1. Penarikan Armada &amp; Pesawat AS:</strong> Angkatan Bersenjata Filipina (AFP) kehilangan payung radar dan patroli laut eksternal.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>2. Hilangnya Sewa &amp; Bantuan:</strong> Ribuan pekerja lokal di Olongapo &amp; Angeles kehilangan mata pencaharian langsung.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>3. Berakhirnya Dukungan Rezim Otoriter:</strong> Konsolidasi demokrasi konstitusional 1987 tanpa intervensi Perang Dingin.
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#f7efe0] border border-[#2b1d12]/40 rounded-lg p-4">
+              <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-2">KOLOM B • ADAPTASI KEBIJAKAN (1993–2016)</div>
+              <div class="space-y-2.5 text-sm">
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>1. Ratifikasi VFA (1999) &amp; EDCA (2014):</strong> Mengizinkan rotasi latihan pasukan sekutu tanpa pangkalan permanen.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>2. Konversi Subic Freeport &amp; BPO:</strong> Memanfaatkan modal bahasa Inggris era kolonial AS menjadi pusat layanan global.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#2b1d12]/30">
+                  <strong>3. Gugatan Arbitrase UNCLOS:</strong> Menempuh jalur hukum internasional di Den Haag atas sengketa maritim.
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#f7efe0] border-2 border-[#7a1c1c] rounded-lg p-4">
+              <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-2">KOLOM C • REALITAS KONTEMPORER (2023–2026)</div>
+              <div class="space-y-2.5 text-sm">
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#7a1c1c]/40">
+                  <strong>1. 9 Lokasi EDCA &amp; Re-Horizon 3:</strong> Filipina menjadi titik kunci strategi <em>First Island Chain</em> di Indo-Pasifik.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#7a1c1c]/40">
+                  <strong>2. Pilar Kembar BPO &amp; OFW:</strong> Menyumbang lebih dari US$ 80 miliar/tahun bagi devisa ekonomi nasional.
+                </div>
+                <div class="p-2.5 rounded bg-[#efe2c6] border border-[#7a1c1c]/40">
+                  <strong>3. Diplomasi Minilateral:</strong> Kemitraan pertahanan aktif dengan AS, Jepang, Australia, dan negara ASEAN.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Analisis Sektor -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+          <article class="archive-card rounded-lg p-5">
+            <div class="flex items-center justify-between border-b border-[#2b1d12]/20 pb-2 mb-3">
+              <span class="font-stamp text-xs text-[#7a1c1c] font-bold">SEKTOR 01 • PERTAHANAN</span>
+              <span>⚓</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#2b1d12] mb-2">Militer &amp; Bayang-Bayang Pangkalan Asing</h3>
+            <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-3">
+              Penutupan Pangkalan Angkatan Laut <strong>Subic Bay</strong> dan Pangkalan Udara <strong>Clark</strong> (1991–1992) mengakhiri pangkalan permanen AS sejak 1898. Namun, karena militer Filipina sebelumnya berfokus menumpas pemberontakan dalam negeri, muncul kekosongan pertahanan maritim eksternal yang mendorong lahirnya <strong>VFA (1999)</strong> dan perluasan <strong>9 situs EDCA (2023–2026)</strong>.
+            </p>
+          </article>
+
+          <article class="archive-card rounded-lg p-5">
+            <div class="flex items-center justify-between border-b border-[#2b1d12]/20 pb-2 mb-3">
+              <span class="font-stamp text-xs text-[#7a1c1c] font-bold">SEKTOR 02 • POLITIK &amp; KEKUASAAN</span>
+              <span>🏛️</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#2b1d12] mb-2">Demokrasi Pasca-Otoritarian &amp; Dinasti Klan</h3>
+            <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-3">
+              Tanpa dukungan Perang Dingin AS terhadap rezim otoriter, Filipina mengonsolidasikan demokrasi Konstitusi 1987. Namun struktur tuan tanah era kolonial Spanyol melanggengkan dominasi <strong>klan politik lokal</strong> serta memicu "pendulum kebijakan luar negeri" antara pro-aliansi AS (Ramos, Aquino III, Marcos Jr.) dan poros Tiongkok (era Duterte).
+            </p>
+          </article>
+
+          <article class="archive-card rounded-lg p-5">
+            <div class="flex items-center justify-between border-b border-[#2b1d12]/20 pb-2 mb-3">
+              <span class="font-stamp text-xs text-[#7a1c1c] font-bold">SEKTOR 03 • EKONOMI GLOBAL</span>
+              <span>💰</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#2b1d12] mb-2">Industri BPO Berbahasa Inggris &amp; Remitansi OFW</h3>
+            <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-3">
+              Hilangnya sewa pangkalan mendorong liberalisasi ekonomi dan pemanfaatan kemahiran bahasa Inggris warisan pendidikan kolonial AS. Industri <strong>BPO (call center &amp; IT)</strong> menyumbang lebih dari US$ 35–42 miliar/tahun, berdampingan dengan remitansi 10+ juta pekerja migran (<strong>OFW</strong>) yang menopang konsumsi domestik hingga 2026.
+            </p>
+          </article>
+
+          <article class="archive-card rounded-lg p-5">
+            <div class="flex items-center justify-between border-b border-[#2b1d12]/20 pb-2 mb-3">
+              <span class="font-stamp text-xs text-[#7a1c1c] font-bold">SEKTOR 04 • GEOPOLITIK 2026</span>
+              <span>🧭</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-[#2b1d12] mb-2">Titik Krusial Rantai Pulau Pertama</h3>
+            <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-3">
+              Memasuki pertengahan dekade 2020-an (2024–2026), posisi geografis Filipina di sepanjang <em>First Island Chain</em> (menghadap Laut Filipina Barat dan Selat Taiwan) menjadikannya titik sentral kerja sama pertahanan trilateral bersama Amerika Serikat, Jepang, dan Australia.
+            </p>
+          </article>
+        </div>
+
+        <!-- Grafik Batang SVG/HTML Bawaan (100% Muncul Tanpa Tergantung CDN) -->
+        <div class="bg-[#efe2c6] border-2 border-[#2b1d12]/60 rounded-lg p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#2b1d12]">
+                Grafik Arsip: Pertumbuhan Devisa BPO &amp; Remitansi OFW (1991–2026)
+              </h3>
+              <p class="text-xs sm:text-sm text-[#4d3726]">
+                Perbandingan lonjakan dua pilar ekonomi pasca-penutupan pangkalan militer (dalam Miliar USD).
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-chart="ekonomi" class="chart-mode-btn px-3 py-1.5 rounded text-xs font-bold bg-[#7a1c1c] text-[#f7efe0] border border-[#7a1c1c] cursor-pointer">
+                Tren BPO &amp; OFW
+              </button>
+              <button type="button" data-chart="pertahanan" class="chart-mode-btn px-3 py-1.5 rounded text-xs font-bold bg-[#f7efe0] text-[#2b1d12] border border-[#2b1d12]/40 hover:border-[#7a1c1c] cursor-pointer">
+                Anggaran Pertahanan
+              </button>
+            </div>
+          </div>
+
+          <div id="native-chart-container" class="bg-[#f7efe0] border border-[#2b1d12]/30 rounded-lg p-4"></div>
+          <p class="text-xs font-stamp text-[#6e533e] mt-3">
+            *Sumber kompilasi data arsip: Bank Sentral Filipina (BSP), IBPAP, dan SIPRI Military Expenditure Database (proyeksi 2025–2026).
+          </p>
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-[#2b1d12]/20 flex flex-wrap justify-between gap-3">
+          <button type="button" data-tab="beranda" class="px-4 py-2 rounded bg-[#efe2c6] hover:bg-[#dfcca3] text-[#2b1d12] border border-[#2b1d12]/40 font-display font-bold text-sm cursor-pointer">
+            ← Kembali ke Bab I
+          </button>
+          <button type="button" data-tab="tokoh-kasus" class="px-5 py-2.5 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-sm shadow cursor-pointer">
+            Lanjut ke Bab III: Tokoh Penting &amp; Contoh Kasus →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN III: TOKOH PENTING YANG TERLIBAT & 4 CONTOH KASUS NYATA      -->
+    <!-- =================================================================== -->
+    <section id="section-tokoh-kasus" class="page-section space-y-7">
+      <!-- Bagian III-A: 6 Tokoh Penting -->
+      <div class="colonial-frame rounded-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c]">
+            Bab III-A: Tokoh-Tokoh Penting yang Terlibat (1991–2026)
+          </h2>
+          <span class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1 rounded">6 ARSIP BIOGRAFI</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4d3726] leading-relaxed mb-6">
+          Perubahan arah geopolitik Filipina pasca-Perang Dingin ditentukan oleh para pemimpin sipil, ketua senat, dan presiden yang menavigasi warisan kolonial AS serta tantangan kawasan. Klik <strong>"Buka Berkas Tokoh"</strong> pada masing-masing kartu.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Tokoh 1 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">CA</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">PRESIDEN • 1986–1992</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Corazon C. Aquino</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Mengawal transisi demokrasi pasca-rezim Marcos, mengawasi penyerahan pangkalan militer Subic &amp; Clark (1991–1992), serta mengesahkan UU Konversi Pangkalan (RA 7227).
+              </p>
+            </div>
+            <button type="button" data-figure="0" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #01
+            </button>
+          </div>
+
+          <!-- Tokoh 2 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">JS</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">KETUA SENAT • 1987–1992</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Jovito R. Salonga</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Memimpin kelompok senator nasionalis dalam pemungutan suara bersejarah 16 September 1991 (suara 12–11) yang menolak perpanjangan pangkalan militer permanen AS.
+              </p>
+            </div>
+            <button type="button" data-figure="1" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #02
+            </button>
+          </div>
+
+          <!-- Tokoh 3 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">FR</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">PRESIDEN • 1992–1998</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Fidel V. Ramos</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Arsitek program ekonomi <em>Philippines 2000</em> yang mengubah bekas Pangkalan Subic Bay menjadi zona ekonomi bebas serta merintis kerangka VFA pasca-insiden Mischief Reef.
+              </p>
+            </div>
+            <button type="button" data-figure="2" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #03
+            </button>
+          </div>
+
+          <!-- Tokoh 4 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">BA</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">PRESIDEN • 2010–2016</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Benigno Aquino III</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Membawa sengketa Laut Filipina Barat ke Mahkamah Arbitrase Permanen Den Haag (2013–2016) dan menandatangani perjanjian rotasi pertahanan EDCA (2014).
+              </p>
+            </div>
+            <button type="button" data-figure="3" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #04
+            </button>
+          </div>
+
+          <!-- Tokoh 5 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">RD</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">PRESIDEN • 2016–2022</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Rodrigo R. Duterte</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Mengayunkan kebijakan luar negeri independen dengan menjauh dari retorika aliansi AS dan membuka poros investasi Tiongkok lewat program <em>Build, Build, Build</em>.
+              </p>
+            </div>
+            <button type="button" data-figure="4" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #05
+            </button>
+          </div>
+
+          <!-- Tokoh 6 -->
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 border-b border-[#2b1d12]/20 pb-3">
+                <div class="w-12 h-12 rounded-full bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] flex items-center justify-center font-display font-bold text-base shrink-0">FM</div>
+                <div>
+                  <span class="font-stamp text-[11px] text-[#7a1c1c] block">PRESIDEN • 2022–2026</span>
+                  <h3 class="font-display font-bold text-lg text-[#2b1d12]">Ferdinand Marcos Jr.</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#4d3726] leading-relaxed mb-4">
+                Merevitalisasi aliansi pertahanan AS–Filipina, memperluas situs EDCA menjadi 9 lokasi strategis, dan mempercepat modernisasi militer <em>Re-Horizon 3</em> hingga 2026.
+              </p>
+            </div>
+            <button type="button" data-figure="5" class="w-full py-2 px-3 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-xs sm:text-sm cursor-pointer">
+              🗂️ Buka Berkas Tokoh #06
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian III-B: 4 Contoh Kasus Nyata -->
+      <div class="colonial-frame rounded-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c]">
+            Bab III-B: Contoh Kasus Nyata Dampak Pasca-Perang Dingin
+          </h2>
+          <span class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1 rounded">4 STUDI KASUS EMPIRIS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="red-stamp text-xs">KASUS #01 • 1991–1992</span>
+                <span class="font-stamp text-xs text-[#6e533e]">Zambales &amp; Pampanga</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#2b1d12] mt-2 mb-2">
+                Konversi Pangkalan Subic Bay &amp; Clark Menjadi Zona Ekonomi
+              </h3>
+              <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-4">
+                Setelah Senat menolak perpanjangan pangkalan AS pada 16 September 1991, pemerintah mengubah bekas benteng militer kolonial menjadi <em>Subic Bay Freeport Zone</em> yang menarik investasi logistik dan manufaktur.
+              </p>
+            </div>
+            <button type="button" data-case="0" class="w-full py-2.5 px-4 rounded bg-[#2b1d12] hover:bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              📜 Buka Berkas Analisis Kasus #01
+            </button>
+          </div>
+
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="red-stamp text-xs">KASUS #02 • 2012–2026</span>
+                <span class="font-stamp text-xs text-[#6e533e]">Laut Filipina Barat</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#2b1d12] mt-2 mb-2">
+                Sengketa Laut Filipina Barat &amp; Putusan Arbitrase Den Haag
+              </h3>
+              <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-4">
+                Kekosongan patroli maritim pasca-1992 memicu sengketa di Mischief Reef dan Scarborough Shoal. Filipina menang secara hukum di Mahkamah Arbitrase Permanen (2016), namun ketegangan di lapangan berlanjut hingga 2026.
+              </p>
+            </div>
+            <button type="button" data-case="1" class="w-full py-2.5 px-4 rounded bg-[#2b1d12] hover:bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              📜 Buka Berkas Analisis Kasus #02
+            </button>
+          </div>
+
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="red-stamp text-xs">KASUS #03 • 1995–2026</span>
+                <span class="font-stamp text-xs text-[#6e533e]">Metro Manila &amp; Cebu</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#2b1d12] mt-2 mb-2">
+                Booming Industri BPO &amp; Ketergantungan Remitansi OFW
+              </h3>
+              <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-4">
+                Sistem pendidikan publik berbahasa Inggris warisan masa kolonial Amerika Serikat menjadi modal utama Filipina tumbuh menjadi pusat layanan suara (<em>call center</em>) global dan eksportir tenaga kerja profesional.
+              </p>
+            </div>
+            <button type="button" data-case="2" class="w-full py-2.5 px-4 rounded bg-[#2b1d12] hover:bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              📜 Buka Berkas Analisis Kasus #03
+            </button>
+          </div>
+
+          <div class="archive-card rounded-lg p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="red-stamp text-xs">KASUS #04 • 2014–2026</span>
+                <span class="font-stamp text-xs text-[#6e533e]">9 Situs Strategis</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#2b1d12] mt-2 mb-2">
+                Perjanjian EDCA &amp; Kembalinya Rotasi Pasukan Sekutu
+              </h3>
+              <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-4">
+                Meski Konstitusi 1987 melarang pangkalan militer asing permanen, Filipina menandatangani EDCA (2014) dan memperluasnya menjadi 9 lokasi strategis pada 2023–2026 untuk rotasi pasukan dan logistik sekutu.
+              </p>
+            </div>
+            <button type="button" data-case="3" class="w-full py-2.5 px-4 rounded bg-[#2b1d12] hover:bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              📜 Buka Berkas Analisis Kasus #04
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-[#2b1d12]/20 flex flex-wrap justify-between gap-3">
+          <button type="button" data-tab="dampak" class="px-4 py-2 rounded bg-[#efe2c6] hover:bg-[#dfcca3] text-[#2b1d12] border border-[#2b1d12]/40 font-display font-bold text-sm cursor-pointer">
+            ← Kembali ke Bab II
+          </button>
+          <button type="button" data-tab="dokumentasi-kuis" class="px-5 py-2.5 rounded bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-display font-bold text-sm shadow cursor-pointer">
+            Lanjut ke Bab IV: Dokumentasi &amp; Kuis 10 Soal →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN IV: DOKUMENTASI ARSIP & KUIS 10 SOAL + PEMBAHASAN            -->
+    <!-- =================================================================== -->
+    <section id="section-dokumentasi-kuis" class="page-section space-y-7">
+      <div class="colonial-frame rounded-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7a1c1c]">
+            Bab IV: Dokumentasi Arsip Sejarah &amp; Kuis Evaluasi
+          </h2>
+          <span class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1 rounded">5 ARSIP VISUAL + 10 SOAL</span>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#4d3726] leading-relaxed mb-6">
+          Rekonstruksi visual dokumentasi sejarah Filipina pasca-Perang Dingin dalam format pelat arsip sepia. Klik pelat dokumentasi untuk membuka keterangan kuratorialnya, lalu kerjakan kuis 10 soal di bagian bawah.
+        </p>
+
+        <!-- Galeri 5 Dokumentasi Arsip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+          <button type="button" data-doc="0" class="archive-card rounded-lg p-4 text-left cursor-pointer">
+            <div class="sepia-plate rounded overflow-hidden mb-3 aspect-video flex items-center justify-center relative">
+              <svg viewBox="0 0 400 225" class="w-full h-full">
+                <rect width="400" height="225" fill="#2b2118"/>
+                <rect x="20" y="20" width="360" height="185" fill="none" stroke="#c4ab7a" stroke-width="2" stroke-dasharray="6 4"/>
+                <rect x="130" y="120" width="140" height="65" fill="#5c4632" stroke="#e8d8b5" stroke-width="2"/>
+                <circle cx="200" cy="95" r="18" fill="#d5c095"/>
+                <rect x="55" y="42" width="115" height="48" fill="#1c140e" stroke="#b8860b" stroke-width="2"/>
+                <text x="112" y="63" fill="#e8d8b5" font-family="monospace" font-size="11" text-anchor="middle">SENATE VOTE 1991</text>
+                <text x="112" y="81" fill="#d4af37" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">NO: 12 | YES: 11</text>
+                <text x="200" y="198" fill="#e8d8b5" font-family="monospace" font-size="10" text-anchor="middle">MANILA, 16 SEPTEMBER 1991</text>
+              </svg>
+              <span class="absolute top-2 right-2 bg-[#2b1d12]/90 text-[#f7efe0] font-stamp text-[10px] px-2 py-0.5 rounded">DOK. 01</span>
+            </div>
+            <div class="font-stamp text-xs text-[#7a1c1c]">16 SEPTEMBER 1991 • MANILA</div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Pemungutan Suara Senat Filipina</h3>
+            <p class="text-xs sm:text-sm text-[#4d3726] mt-1">Penolakan traktat pangkalan AS dengan selisih 1 suara (12–11).</p>
+          </button>
+
+          <button type="button" data-doc="1" class="archive-card rounded-lg p-4 text-left cursor-pointer">
+            <div class="sepia-plate rounded overflow-hidden mb-3 aspect-video flex items-center justify-center relative">
+              <svg viewBox="0 0 400 225" class="w-full h-full">
+                <rect width="400" height="225" fill="#241c15"/>
+                <path d="M0 155 Q100 145 200 155 T400 155 L400 225 L0 225 Z" fill="#3d3024"/>
+                <polygon points="230,152 355,152 340,168 245,168" fill="#6b5341" stroke="#e8d8b5" stroke-width="1.5"/>
+                <line x1="95" y1="38" x2="95" y2="175" stroke="#e8d8b5" stroke-width="3"/>
+                <rect x="97" y="85" width="44" height="26" fill="#7a1c1c" stroke="#e8d8b5" stroke-width="1"/>
+                <text x="200" y="205" fill="#e8d8b5" font-family="monospace" font-size="10" text-anchor="middle">SUBIC BAY NAVAL BASE • 24 NOV 1992</text>
+              </svg>
+              <span class="absolute top-2 right-2 bg-[#2b1d12]/90 text-[#f7efe0] font-stamp text-[10px] px-2 py-0.5 rounded">DOK. 02</span>
+            </div>
+            <div class="font-stamp text-xs text-[#7a1c1c]">24 NOVEMBER 1992 • OLONGAPO</div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Penurunan Bendera di Subic Bay</h3>
+            <p class="text-xs sm:text-sm text-[#4d3726] mt-1">Kapal terakhir Angkatan Laut AS meninggalkan Teluk Subic.</p>
+          </button>
+
+          <button type="button" data-doc="2" class="archive-card rounded-lg p-4 text-left cursor-pointer">
+            <div class="sepia-plate rounded overflow-hidden mb-3 aspect-video flex items-center justify-center relative">
+              <svg viewBox="0 0 400 225" class="w-full h-full">
+                <rect width="400" height="225" fill="#291f17"/>
+                <line x1="200" y1="42" x2="200" y2="155" stroke="#d4af37" stroke-width="3"/>
+                <line x1="120" y1="68" x2="280" y2="68" stroke="#e8d8b5" stroke-width="2.5"/>
+                <polygon points="100,105 140,105 120,68" fill="none" stroke="#e8d8b5" stroke-width="1.5"/>
+                <polygon points="260,105 300,105 280,68" fill="none" stroke="#e8d8b5" stroke-width="1.5"/>
+                <rect x="150" y="155" width="100" height="14" fill="#6b5341" stroke="#e8d8b5" stroke-width="1.5"/>
+                <text x="200" y="32" fill="#d4af37" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">PCA AWARD • UNCLOS 1982</text>
+                <text x="200" y="198" fill="#e8d8b5" font-family="monospace" font-size="10" text-anchor="middle">DEN HAAG, 12 JULI 2016</text>
+              </svg>
+              <span class="absolute top-2 right-2 bg-[#2b1d12]/90 text-[#f7efe0] font-stamp text-[10px] px-2 py-0.5 rounded">DOK. 03</span>
+            </div>
+            <div class="font-stamp text-xs text-[#7a1c1c]">12 JULI 2016 • DEN HAAG</div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Putusan Arbitrase Laut Filipina Barat</h3>
+            <p class="text-xs sm:text-sm text-[#4d3726] mt-1">Kemenangan hukum Filipina atas hak ZEE di Mahkamah Arbitrase.</p>
+          </button>
+
+          <button type="button" data-doc="3" class="archive-card rounded-lg p-4 text-left cursor-pointer">
+            <div class="sepia-plate rounded overflow-hidden mb-3 aspect-video flex items-center justify-center relative">
+              <svg viewBox="0 0 400 225" class="w-full h-full">
+                <rect width="400" height="225" fill="#221a13"/>
+                <path d="M185 35 L205 55 L195 95 L175 85 Z" fill="#8c6d4f" stroke="#e8d8b5" stroke-width="1.5"/>
+                <path d="M140 125 L170 105 L175 115 L145 135 Z" fill="#8c6d4f" stroke="#e8d8b5" stroke-width="1.5"/>
+                <path d="M195 110 L225 115 L220 140 L190 135 Z" fill="#8c6d4f" stroke="#e8d8b5" stroke-width="1.5"/>
+                <path d="M200 148 L245 152 L238 182 L195 178 Z" fill="#8c6d4f" stroke="#e8d8b5" stroke-width="1.5"/>
+                <circle cx="195" cy="45" r="5" fill="#d4af37"/>
+                <circle cx="155" cy="122" r="5" fill="#d4af37"/>
+                <circle cx="215" cy="162" r="5" fill="#d4af37"/>
+                <text x="200" y="205" fill="#e8d8b5" font-family="monospace" font-size="10" text-anchor="middle">9 LOKASI STRATEGIS EDCA • 2023–2026</text>
+              </svg>
+              <span class="absolute top-2 right-2 bg-[#2b1d12]/90 text-[#f7efe0] font-stamp text-[10px] px-2 py-0.5 rounded">DOK. 04</span>
+            </div>
+            <div class="font-stamp text-xs text-[#7a1c1c]">2023 – 2026 • LUZON &amp; PALAWAN</div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Perluasan Peta 9 Situs EDCA</h3>
+            <p class="text-xs sm:text-sm text-[#4d3726] mt-1">Penambahan 4 pangkalan baru yang menghadap Selat Luzon &amp; Palawan.</p>
+          </button>
+
+          <button type="button" data-doc="4" class="archive-card rounded-lg p-4 text-left cursor-pointer sm:col-span-2 lg:col-span-2">
+            <div class="sepia-plate rounded overflow-hidden mb-3 aspect-video sm:aspect-[21/9] flex items-center justify-center relative">
+              <svg viewBox="0 0 600 225" class="w-full h-full">
+                <rect width="600" height="225" fill="#261d15"/>
+                <rect x="65" y="55" width="55" height="125" fill="#5c4632" stroke="#e8d8b5" stroke-width="1.5"/>
+                <rect x="130" y="38" width="65" height="142" fill="#755a41" stroke="#e8d8b5" stroke-width="1.5"/>
+                <rect x="205" y="70" width="50" height="110" fill="#4d3a29" stroke="#e8d8b5" stroke-width="1.5"/>
+                <path d="M265 95 Q380 35 495 95" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="495" cy="95" r="28" fill="none" stroke="#e8d8b5" stroke-width="2"/>
+                <text x="300" y="205" fill="#e8d8b5" font-family="monospace" font-size="11" text-anchor="middle">ARSIP TRANSFORMASI EKONOMI: BPO &amp; DIASPORA OFW (1995–2026)</text>
+              </svg>
+              <span class="absolute top-2 right-2 bg-[#2b1d12]/90 text-[#f7efe0] font-stamp text-[10px] px-2 py-0.5 rounded">DOK. 05</span>
+            </div>
+            <div class="font-stamp text-xs text-[#7a1c1c]">1995 – 2026 • METRO MANILA &amp; DIASPORA GLOBAL</div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-[#2b1d12]">Transformasi Ekonomi BPO &amp; Pekerja Migran (OFW)</h3>
+            <p class="text-xs sm:text-sm text-[#4d3726] mt-1">Peralihan dari sewa pangkalan militer menjadi pusat layanan global berbahasa Inggris dan remitansi internasional.</p>
+          </button>
+        </div>
+
+        <div class="ornament-divider"><span>❖ KUIS EVALUASI ARSIP (10 SOAL + PEMBAHASAN) ❖</span></div>
+
+        <!-- Wadah Kuis 10 Soal -->
+        <div class="bg-[#efe2c6] border-2 border-[#7a1c1c] rounded-lg p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-[#7a1c1c]">
+                Kuis Interaktif: Dampak Pasca-Perang Dingin Terhadap Filipina
+              </h3>
+              <p class="text-sm text-[#4d3726]">
+                Klik salah satu pilihan jawaban pada tiap nomor. <strong>Pembahasan ulang sejarah</strong> akan langsung terbuka setelah Anda menjawab.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-score-badge" class="font-stamp text-xs bg-[#2b1d12] text-[#f7efe0] px-3 py-1.5 rounded">
+                SKOR: 0 / 10
+              </span>
+              <button type="button" id="btn-reset-quiz" class="font-stamp text-xs bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] px-3 py-1.5 rounded shadow cursor-pointer">
+                ↺ Ulang Kuis
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-list" class="space-y-5"></div>
+
+          <!-- Ringkasan Akhir Kuis -->
+          <div id="quiz-summary" class="hidden mt-6 p-5 rounded-lg bg-[#f7efe0] border-2 border-[#b8860b] text-center space-y-3">
+            <div class="red-stamp text-xs">EVALUASI ARSIP SELESAI</div>
+            <h4 id="quiz-final-title" class="font-display text-2xl font-bold text-[#2b1d12]"></h4>
+            <p id="quiz-final-desc" class="text-sm sm:text-base text-[#4d3726] max-w-2xl mx-auto"></p>
+            <button type="button" id="btn-reset-quiz-bottom" class="px-5 py-2.5 rounded bg-[#2b1d12] hover:bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer">
+              ↺ Kerjakan Ulang Seluruh Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER IDENTITAS -->
+  <footer class="max-w-6xl mx-auto px-4 pt-3 pb-10">
+    <div class="colonial-frame rounded-lg p-6 text-center space-y-1.5">
+      <p class="font-stamp text-xs uppercase tracking-widest text-[#7a1c1c]">
+        ❖ AKHIR LEMBAR ARSIP SEJARAH ❖
+      </p>
+      <p class="font-display font-bold text-lg sm:text-xl text-[#2b1d12]">
+        Disusun oleh: Glenda Nurly Alfanior — Kelas XII-7
+      </p>
+      <p class="text-xs sm:text-sm text-[#4d3726]">
+        Kajian Sejarah Kontemporer: Dampak Pasca-Perang Dingin Terhadap Republik Filipina (1991–2026).
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL TOKOH, KASUS & DOKUMENTASI -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden bg-[#2b1d12]/80 flex items-center justify-center p-4">
+    <div class="colonial-frame rounded-lg max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button type="button" id="btn-close-modal" class="sticky top-0 float-right bg-[#7a1c1c] hover:bg-[#541111] text-[#f7efe0] font-stamp text-xs px-3 py-1.5 rounded shadow cursor-pointer">
+        TUTUP [X]
+      </button>
+      <div id="modal-tag" class="red-stamp text-xs mb-3">BERKAS ARSIP</div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-[#2b1d12] mb-2">Judul Arsip</h3>
+      <p id="modal-meta" class="font-stamp text-xs text-[#7a1c1c] mb-4 border-b border-[#2b1d12]/20 pb-3">Metadata</p>
+      <div id="modal-body" class="text-sm sm:text-base text-[#4d3726] leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-[#2b1d12] text-[#f7efe0] border-2 border-[#b8860b] px-4 py-3 rounded-lg shadow-xl font-stamp text-xs sm:text-sm max-w-sm"></div>
+
+  <!-- SCRIPT INTERAKTIF TERPUSAT (AMAN DARI SYNTAX ERROR INLINE) -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. WEB AUDIO API SOUND EFFECTS (SUARA KERTAS, STEMPEL & LONCENG KUIS)
+      // =======================================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioContext() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playStampSound() {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function playPaperFlipSound() {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1200;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      function playChimeSound(isSuccess) {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isSuccess ? 'sine' : 'sawtooth';
+          if (isSuccess) {
+            osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+            osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          } else {
+            osc.frequency.setValueAtTime(190, ctx.currentTime);
+            osc.frequency.linearRampToValueAtTime(130, ctx.currentTime + 0.18);
+          }
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+      }
+
+      // =======================================================================
+      // 2. DATA KONTEN (BAGAN, TIMELINE, TOKOH, KASUS, DOKUMENTASI & KUIS)
+      // =======================================================================
+      const flowNodesData = [
+        {
+          title: 'Tahap 1A: Penjajahan Kolonial Spanyol (1565–1898)',
+          detail: 'Selama lebih dari tiga abad, Spanyol menerapkan sistem penguasaan tanah luas (hacienda) yang diserahkan kepada keluarga elit lokal (principalia). Struktur feodal ini bertahan melampaui era kemerdekaan dan menjadi fondasi kuatnya klan/dinasti politik lokal dalam pemilu Filipina pasca-Perang Dingin.'
+        },
+        {
+          title: 'Tahap 1B: Kolonialisme Amerika Serikat (1898–1946)',
+          detail: 'Amerika Serikat mengambil alih Filipina melalui Traktat Paris (1898) dan membangun dua warisan jangka panjang: sistem pendidikan publik berbahasa Inggris (modal utama industri BPO modern) serta jaringan pangkalan militer strategis di Teluk Subic dan Clark.'
+        },
+        {
+          title: 'Tahap 2: Benteng Pangkalan Perang Dingin (1947–1991)',
+          detail: 'Melalui Military Bases Agreement (1947), Subic Bay dan Clark menjadi pusat logistik utama militer AS selama Perang Korea, Perang Vietnam, hingga akhir Perang Dingin. Sebagai imbalannya, Filipina bergantung pada bantuan keamanan serta dukungan finansial Washington.'
+        },
+        {
+          title: 'Tahap 3: Titik Balik Penolakan Senat (16 September 1991)',
+          detail: 'Runtuhnya Uni Soviet mengurangi urgensi pangkalan Perang Dingin, sementara letusan Gunung Pinatubo (Juni 1991) merusak Pangkalan Clark. Pada 16 September 1991, Senat Filipina menolak perpanjangan traktat pangkalan AS dengan suara 12–11, mengakhiri 470 tahun kehadiran militer asing permanen.'
+        },
+        {
+          title: 'Jalur I (Pertahanan): Kekosongan Laut → VFA & 9 Situs EDCA',
+          detail: 'Penarikan armada AS pada 1992 membuka celah pertahanan maritim Filipina. Untuk mengimbanginya tanpa melanggar larangan pangkalan permanen dalam Konstitusi 1987, Filipina menyepakati VFA (1999) dan memperluas perjanjian rotasi pasukan EDCA menjadi 9 lokasi strategis pada 2023–2026.'
+        },
+        {
+          title: 'Jalur II (Politik): Demokrasi 1987 & Dinasti Klan Lokal',
+          detail: 'Tanpa sokongan Perang Dingin terhadap rezim otoriter, pemilu demokratis berjalan rutin di bawah Konstitusi 1987. Namun arah diplomasi kerap berayun mengikuti presiden terpilih—mulai dari penguatan aliansi AS (Ramos, Aquino III, Marcos Jr.) hingga poros investasi Tiongkok (era Duterte).'
+        },
+        {
+          title: 'Jalur III (Ekonomi): Zona Freeport, BPO Inggris & Diaspora OFW',
+          detail: 'Kehilangan sewa pangkalan memicu reformasi ekonomi: bekas Pangkalan Subic dan Clark diubah menjadi kawasan industri bebas pajak, sementara tenaga kerja berbahasa Inggris mendorong ledakan industri BPO dan remitansi lebih dari 10 juta pekerja migran (OFW).'
+        },
+        {
+          title: 'Jalur IV (Maritim): Putusan Arbitrase 2016 & Rantai Pulau Pertama',
+          detail: 'Menghadapi sengketa di Laut Filipina Barat, Manila memenangkan gugatan hukum UNCLOS di Mahkamah Arbitrase Den Haag (2016) dan memperkuat posisi strategisnya di sepanjang First Island Chain bersama AS, Jepang, dan Australia hingga 2026.'
+        }
+      ];
+
+      const timelineItems = [
+        {
+          period: '1991 – 1998 • Era Transisi & Penutupan Pangkalan Kolonial',
+          title: 'Akhir Kehadiran Pangkalan Militer Permanen Amerika Serikat',
+          summary: 'Setelah runtuhnya Uni Soviet dan letusan Gunung Pinatubo (Juni 1991), Senat Filipina menolak perpanjangan Traktat Pangkalan Militer pada 16 September 1991. Pangkalan Udara Clark (1991) dan Pangkalan Laut Subic Bay (1992) resmi diserahkan kembali kepada Filipina.',
+          impact: 'Dampak utama: Hilangnya pemasukan sewa pangkalan dan ribuan lapangan kerja di Olongapo/Angeles diatasi Presiden Fidel V. Ramos dengan menyulap bekas pangkalan menjadi Zona Ekonomi Khusus (Subic Bay Freeport).'
+        },
+        {
+          period: '1999 – 2010 • Era VFA & Lahirnya Raksasa Industri BPO',
+          title: 'Latihan Gabungan VFA & Kebangkitan Jasa Berbahasa Inggris',
+          summary: 'Menyadari lemahnya patroli laut pasca-insiden Mischief Reef (1995), Filipina meratifikasi Visiting Forces Agreement (VFA) pada 1999. Di sektor ekonomi, warisan pendidikan berbahasa Inggris era kolonial AS mendorong Manila melampaui India sebagai pusat call center dunia pada 2010.',
+          impact: 'Dampak utama: Transformasi ekonomi Filipina dari ketergantungan bantuan militer menjadi ekonomi berbasis jasa digital (BPO) dan remitansi pekerja migran (OFW).'
+        },
+        {
+          period: '2011 – 2022 • Putusan Arbitrase Den Haag & Pendulum Duterte',
+          title: 'Gugatan Hukum Laut Filipina Barat & Pergeseran Poros Luar Negeri',
+          summary: 'Pasca-insiden Scarborough Shoal (2012), pemerintahan Benigno Aquino III menggugat klaim maritim Tiongkok ke Mahkamah Arbitrase Permanen (menang 12 Juli 2016) dan menandatangani EDCA (2014). Namun Presiden Rodrigo Duterte (2016–2022) sempat mengarahkan diplomasi mendekat ke Beijing demi investasi infrastruktur.',
+          impact: 'Dampak utama: Terlihat dinamika tarik-menarik antara aliansi keamanan tradisional warisan AS dengan kebutuhan investasi infrastruktur regional.'
+        },
+        {
+          period: '2023 – 2026 • Modernisasi Pertahanan & Poros Indo-Pasifik',
+          title: 'Perluasan 9 Lokasi EDCA & Strategi Rantai Pulau Pertama',
+          summary: 'Di bawah pemerintahan Ferdinand Marcos Jr., Filipina memperluas akses rotasi pasukan EDCA dari 5 menjadi 9 titik strategis (termasuk Cagayan dan Palawan), menjalankan modernisasi militer Re-Horizon 3, serta memperkuat kerja sama trilateral dengan AS dan Jepang.',
+          impact: 'Dampak utama: Filipina kembali menempati posisi garis depan strategis di Indo-Pasifik tanpa membangun pangkalan militer asing permanen.'
+        }
+      ];
+
+      const figuresData = [
+        {
+          tag: 'BERKAS TOKOH #01 • PRESIDEN FILIPINA (1986–1992)',
+          name: 'Corazon Cojuangco Aquino',
+          meta: 'Masa Jabatan: 1986–1992 • Masa Transisi Akhir Perang Dingin',
+          body: '<p><strong>Peran Sejarah:</strong> Memimpin pemulihan demokrasi konstitusional Filipina setelah tumbangnya rezim otoriter Ferdinand Marcos Sr. pada tahun 1986, tepat ketika Perang Dingin memasuki tahap akhir.</p><p><strong>Kebijakan Kunci:</strong> Setelah Senat menolak perpanjangan pangkalan militer AS pada 16 September 1991, Presiden Aquino mengawal penyerahan aset Pangkalan Clark dan Subic Bay secara tertib serta menandatangani <em>Bases Conversion and Development Act of 1992 (RA 7227)</em> untuk mengubah kawasan militer menjadi zona ekonomi sipil.</p>'
+        },
+        {
+          tag: 'BERKAS TOKOH #02 • KETUA SENAT FILIPINA (1987–1992)',
+          name: 'Jovito Reyes Salonga',
+          meta: 'Posisi Kunci: Presiden Senat ke-14 • Pemimpin Voting 16 September 1991',
+          body: '<p><strong>Peran Sejarah:</strong> Negarawan dan pakar hukum internasional yang memimpin kelompok senator nasionalis ("Magnificent 12") dalam menentang perpanjangan Perjanjian Pangkalan Militer AS.</p><p><strong>Kebijakan Kunci:</strong> Ketukan palu Salonga atas hasil pemungutan suara <strong>12 menolak dan 11 mendukung</strong> pada 16 September 1991 menjadi titik balik sejarah yang mengakhiri 470 tahun kehadiran pasukan militer asing permanen di Filipina.</p>'
+        },
+        {
+          tag: 'BERKAS TOKOH #03 • PRESIDEN FILIPINA (1992–1998)',
+          name: 'Fidel Valdez Ramos',
+          meta: 'Masa Jabatan: 1992–1998 • Arsitek Reformasi Ekonomi Pasca-Pangkalan',
+          body: '<p><strong>Peran Sejarah:</strong> Presiden pertama Filipina yang menjabat sepenuhnya di era pasca-Perang Dingin dan pasca-penarikan pasukan Amerika Serikat.</p><p><strong>Kebijakan Kunci:</strong> Meluncurkan visi <em>Philippines 2000</em> dengan meliberalisasi telekomunikasi dan perbankan, menyulap Subic Bay dan Clark menjadi kawasan industri bebas pajak, serta merintis <em>Visiting Forces Agreement (VFA)</em> setelah muncul ketegangan maritim di Mischief Reef (1995).</p>'
+        },
+        {
+          tag: 'BERKAS TOKOH #04 • PRESIDEN FILIPINA (2010–2016)',
+          name: 'Benigno Simeon Aquino III',
+          meta: 'Masa Jabatan: 2010–2016 • Jalur Hukum Arbitrase & Perjanjian EDCA',
+          body: '<p><strong>Peran Sejarah:</strong> Memimpin Filipina ketika sengketa maritim di Laut Filipina Barat memanas pasca-insiden Scarborough Shoal (2012).</p><p><strong>Kebijakan Kunci:</strong> Mengajukan gugatan hukum bersejarah ke Mahkamah Arbitrase Permanen (PCA) di Den Haag berdasarkan UNCLOS 1982 (yang dimenangkan Filipina pada Juli 2016) dan menandatangani <em>Enhanced Defense Cooperation Agreement (EDCA)</em> pada tahun 2014.</p>'
+        },
+        {
+          tag: 'BERKAS TOKOH #05 • PRESIDEN FILIPINA (2016–2022)',
+          name: 'Rodrigo Roa Duterte',
+          meta: 'Masa Jabatan: 2016–2022 • Poros Kebijakan Luar Negeri Independen',
+          body: '<p><strong>Peran Sejarah:</strong> Menjabat tepat saat Putusan Arbitrase Den Haag keluar pada Juli 2016, namun mengayunkan haluan diplomasi Filipina ke arah yang berbeda.</p><p><strong>Kebijakan Kunci:</strong> Mengkritik warisan kolonial Amerika Serikat, sempat mengancam membatalkan VFA, dan mendekat ke Tiongkok untuk memperoleh pendanaan proyek infrastruktur besar (<em>Build, Build, Build</em>), sambil tetap mempertahankan VFA hingga akhir masa jabatannya.</p>'
+        },
+        {
+          tag: 'BERKAS TOKOH #06 • PRESIDEN FILIPINA (2022–2026)',
+          name: 'Ferdinand Romualdez Marcos Jr.',
+          meta: 'Masa Jabatan: 2022–2026 • Revitalisasi Aliansi & Rantai Pulau Pertama',
+          body: '<p><strong>Peran Sejarah:</strong> Memimpin Filipina di tengah meningkatnya persaingan geopolitik Amerika Serikat dan Tiongkok di Indo-Pasifik pada periode 2022–2026.</p><p><strong>Kebijakan Kunci:</strong> Memperluas akses lokasi rotasi EDCA dari 5 menjadi 9 titik strategis (termasuk di Luzon Utara dan Palawan), mempercepat program modernisasi pertahanan <em>Re-Horizon 3</em>, serta memperkuat kemitraan trilateral AS–Jepang–Filipina.</p>'
+        }
+      ];
+
+      const casesData = [
+        {
+          tag: 'STUDI KASUS #01 • 1991–1992',
+          title: 'Konversi Pangkalan Subic Bay & Clark Menjadi Zona Ekonomi',
+          meta: 'Lokasi: Olongapo (Zambales) & Angeles (Pampanga)',
+          body: '<p><strong>Latar Belakang:</strong> Penolakan Senat pada 16 September 1991 dan letusan Gunung Pinatubo sempat menimbulkan kekhawatiran krisis pengangguran bagi lebih dari 40.000 pekerja pangkalan.</p><p><strong>Langkah & Dampak:</strong> Melalui UU RA 7227 (1992), pemerintah membentuk <em>Subic Bay Metropolitan Authority (SBMA)</em> yang dipimpin Richard Gordon. Pelabuhan dalam dan bandara warisan militer AS diubah menjadi pusat logistik, pariwisata, dan manufaktur bebas bea yang menopang pertumbuhan ekonomi Luzon Tengah hingga tahun 2026.</p>'
+        },
+        {
+          tag: 'STUDI KASUS #02 • 2012–2026',
+          title: 'Sengketa Laut Filipina Barat & Putusan Arbitrase Den Haag',
+          meta: 'Lokasi: Laut Filipina Barat & Mahkamah Arbitrase Den Haag',
+          body: '<p><strong>Latar Belakang:</strong> Penarikan armada Angkatan Laut AS pada 1992 menciptakan kekosongan pengawasan maritim di perairan barat Filipina, yang berujung pada kebuntuan di Scarborough Shoal (2012).</p><p><strong>Langkah & Dampak:</strong> Pada 12 Juli 2016, Mahkamah Arbitrase Permanen memutuskan bahwa klaim historis sembilan garis putus-putus tidak memiliki dasar hukum UNCLOS dan mengukuhkan hak Zona Ekonomi Eksklusif (ZEE) Filipina. Putusan ini menjadi landasan hukum utama diplomasi Filipina hingga 2026.</p>'
+        },
+        {
+          tag: 'STUDI KASUS #03 • 1995–2026',
+          title: 'Booming Industri BPO & Ketergantungan Remitansi OFW',
+          meta: 'Lokasi: Metro Manila, Cebu & Diaspora Global',
+          body: '<p><strong>Latar Belakang:</strong> Berkurangnya bantuan finansial langsung Perang Dingin memaksa Filipina mencari sumber devisa baru di pasar global.</p><p><strong>Langkah & Dampak:</strong> Kemahiran berbahasa Inggris warisan sistem pendidikan era kolonial AS menjadikan Filipina pusat <em>Business Process Outsourcing (BPO)</em> global dengan pendapatan menembus US$ 35–42 miliar/tahun, bersanding dengan remitansi lebih dari 10 juta pekerja migran (OFW) yang menjaga stabilitas ekonomi domestik.</p>'
+        },
+        {
+          tag: 'STUDI KASUS #04 • 2014–2026',
+          title: 'Perjanjian EDCA & Kembalinya Rotasi Pasukan Sekutu',
+          meta: 'Lokasi: 9 Situs Strategis di Luzon, Visayas & Palawan',
+          body: '<p><strong>Latar Belakang:</strong> Pasal XVIII Bagian 25 Konstitusi Filipina 1987 melarang keberadaan pangkalan militer asing permanen tanpa ratifikasi traktat baru.</p><p><strong>Langkah & Dampak:</strong> Melalui <em>Enhanced Defense Cooperation Agreement (EDCA)</em> tahun 2014 yang diperluas menjadi 9 lokasi pada 2023–2026, pasukan AS diizinkan melakukan rotasi latihan dan menyimpan logistik di dalam pangkalan yang tetap berada di bawah komando penuh Angkatan Bersenjata Filipina (AFP).</p>'
+        }
+      ];
+
+      const docsData = [
+        {
+          tag: 'DOKUMENTASI ARSIP #01 • 16 SEPTEMBER 1991',
+          title: 'Pemungutan Suara Bersejarah Senat Filipina (12–11)',
+          meta: 'Lokasi: Gedung Senat, Manila',
+          body: '<p>Catatan sidang pleno Senat Filipina yang dipimpin Ketua Senat Jovito Salonga. Dengan selisih satu suara (12 senator menolak, 11 mendukung), Senat membatalkan perpanjangan <em>Military Bases Agreement</em> tahun 1947, menandai berakhirnya pangkalan militer permanen AS di Filipina.</p>'
+        },
+        {
+          tag: 'DOKUMENTASI ARSIP #02 • 24 NOVEMBER 1992',
+          title: 'Penurunan Bendera di Pangkalan Laut Subic Bay',
+          meta: 'Lokasi: Teluk Subic, Olongapo, Zambales',
+          body: '<p>Momen bersejarah keberangkatan kapal induk helikopter USS Belleau Wood dari Teluk Subic. Untuk pertama kalinya sejak tahun 1898, tidak ada lagi pangkalan militer permanen milik kekuatan asing di seluruh kepulauan Filipina.</p>'
+        },
+        {
+          tag: 'DOKUMENTASI ARSIP #03 • 12 JULI 2016',
+          title: 'Putusan Mahkamah Arbitrase Permanen (PCA)',
+          meta: 'Lokasi: Istana Perdamaian, Den Haag, Belanda',
+          body: '<p>Dokumen putusan panel arbitrase internasional berdasarkan Konvensi Hukum Laut PBB (UNCLOS 1982) yang memenangkan gugatan Filipina dan menegaskan hak berdaulat Filipina atas sumber daya alam di Zona Ekonomi Eksklusif Laut Filipina Barat.</p>'
+        },
+        {
+          tag: 'DOKUMENTASI ARSIP #04 • 2023–2026',
+          title: 'Peta Sebaran 9 Lokasi Strategis EDCA',
+          meta: 'Lokasi: Cagayan, Isabela, Zambales, Pampanga, Palawan & Mindanao',
+          body: '<p>Peta koordinat sembilan pangkalan militer Filipina yang menjadi lokasi akses rotasi pasukan dan logistik bersama Amerika Serikat guna memperkuat pencegahan maritim dan respons bencana di sepanjang Rantai Pulau Pertama.</p>'
+        },
+        {
+          tag: 'DOKUMENTASI ARSIP #05 • 1995–2026',
+          title: 'Arsip Transformasi Ekonomi BPO & Diaspora OFW',
+          meta: 'Lokasi: Distrik Bisnis Makati, Bonifacio Global City & Cebu',
+          body: '<p>Rekaman pertumbuhan gedung perkantoran pusat layanan global (BPO) dan jaringan remitansi perbankan yang menyerap jutaan lulusan berbahasa Inggris sebagai pilar utama ekonomi Filipina pasca-Perang Dingin.</p>'
+        }
+      ];
+
+      const quizQuestions = [
+        {
+          q: '1. Warisan struktur sosial dari masa penjajahan Spanyol (1565–1898) yang hingga era pasca-Perang Dingin masih memengaruhi politik dan agraria Filipina adalah...',
+          options: [
+            'A. Sistem kepemilikan tanah luas (hacienda) yang melahirkan oligarki dan dinasti politik lokal',
+            'B. Penghapusan seluruh kepemilikan tanah pribadi dan penerapan kolektivisme pertanian',
+            'C. Sistem wajib militer universal bagi seluruh warga pedesaan sejak usia 17 tahun',
+            'D. Pemisahan penuh antara keluarga elit provinsi dengan kursi perwakilan di Kongres'
+          ],
+          correct: 0,
+          explanation: 'Selama lebih dari tiga abad kekuasaan Spanyol, tanah subur dikonsentrasikan pada tuan tanah dan elit lokal (principalia) melalui sistem hacienda. Struktur feodal ini bertahan melampaui Perang Dingin dan menjadi fondasi kuatnya dinasti politik lokal dalam pemilu Filipina.'
+        },
+        {
+          q: '2. Peristiwa bersejarah pada 16 September 1991 yang mengakhiri keberadaan pangkalan militer permanen Amerika Serikat di Filipina adalah...',
+          options: [
+            'A. Serangan mendadak armada asing terhadap Pangkalan Udara Clark di Pampanga',
+            'B. Penolakan Senat Filipina (suara 12–11) memperpanjang Traktat Pangkalan Militer AS',
+            'C. Pembubaran Angkatan Bersenjata Filipina setelah berakhirnya Perang Dingin',
+            'D. Kesepakatan penyerahan Teluk Subic kepada Perserikatan Bangsa-Bangsa'
+          ],
+          correct: 1,
+          explanation: 'Pada 16 September 1991, Senat Filipina yang dipimpin Jovito Salonga menolak perpanjangan kontrak sewa pangkalan AS dengan selisih satu suara (12 menolak, 11 mendukung). Runtuhnya Uni Soviet dan letusan Gunung Pinatubo mempercepat penutupan Pangkalan Clark dan Subic Bay.'
+        },
+        {
+          q: '3. Langkah strategis yang diambil pemerintahan Presiden Fidel V. Ramos setelah pangkalan militer Subic Bay dan Clark ditutup pada 1991–1992 adalah...',
+          options: [
+            'A. Mengubah kawasan bekas pangkalan militer menjadi Zona Ekonomi Khusus (Subic Bay Freeport)',
+            'B. Menutup seluruh pelabuhan dagang Filipina dari investasi perusahaan multinasional',
+            'C. Mengalihkan seluruh anggaran pendidikan untuk membangun kapal induk nuklir',
+            'D. Mengembalikan pengelolaan pelabuhan Subic kepada pemerintah kolonial Spanyol'
+          ],
+          correct: 0,
+          explanation: 'Melalui UU RA 7227, pemerintah menyulap bekas benteng militer kolonial di Subic Bay dan Clark menjadi zona perdagangan bebas, industri, dan logistik untuk menyerap puluhan ribu mantan pekerja pangkalan.'
+        },
+        {
+          q: '4. Mengapa Filipina kembali menyepakati Visiting Forces Agreement (VFA) dengan Amerika Serikat pada tahun 1998–1999 meski telah menutup pangkalan permanen pada 1991?',
+          options: [
+            'A. Karena Konstitusi 1987 telah dicabut dan digantikan hukum darurat militer',
+            'B. Untuk mengisi kekosongan kapabilitas pertahanan maritim eksternal pasca-insiden Mischief Reef (1995)',
+            'C. Agar Amerika Serikat mengambil alih seluruh pemungutan pajak bea cukai di Manila',
+            'D. Karena Filipina berencana membubarkan seluruh angkatan lautnya pada tahun 2000'
+          ],
+          correct: 1,
+          explanation: 'Penarikan armada AS pada 1992 meninggalkan celah patroli laut eksternal. Setelah muncul gesekan di Mischief Reef (1995), VFA diratifikasi pada 1999 agar pasukan AS dapat berlatih bersama militer Filipina tanpa mendirikan pangkalan permanen.'
+        },
+        {
+          q: '5. Warisan masa kolonial Amerika Serikat (1898–1946) yang dimanfaatkan Filipina pasca-Perang Dingin hingga menjadi pusat industri BPO (call center & IT) terkemuka dunia adalah...',
+          options: [
+            'A. Jaringan jalur kereta api bawah tanah yang menghubungkan seluruh pulau di Filipina',
+            'B. Sistem pendidikan publik dan kemahiran berbahasa Inggris yang luas di kalangan tenaga kerja',
+            'C. Monopoli ekspor rempah-rempah cengkih dan pala ke pasar Eropa',
+            'D. Cadangan tambang minyak bumi terbesar di kawasan Asia Tenggara'
+          ],
+          correct: 1,
+          explanation: 'Sistem pendidikan berbahasa Inggris warisan era kolonial AS menjadi keunggulan kompetitif utama Filipina untuk menarik perusahaan multinasional dan melampaui India sebagai pusat layanan suara BPO dunia.'
+        },
+        {
+          q: '6. Peran utama jutaan Overseas Filipino Workers (OFW) atau pekerja migran Filipina bagi perekonomian nasional sejak berakhirnya Perang Dingin adalah...',
+          options: [
+            'A. Mengirimkan remitansi devisa yang menopang konsumsi domestik dan sekitar 8–9% PDB nasional',
+            'B. Menggantikan seluruh peran diplomatik kedutaan besar Filipina di luar negeri',
+            'C. Mengelola pangkalan militer luar negeri milik pemerintah Filipina di Timur Tengah',
+            'D. Menghapuskan kebutuhan sektor jasa dan pertanian di dalam negeri'
+          ],
+          correct: 0,
+          explanation: 'Lebih dari 10 juta warga Filipina bekerja di luar negeri dan mengirimkan remitansi lebih dari US$ 35–40 miliar per tahun pada pertengahan dekade 2020-an, menjadikannya penyangga utama stabilitas ekonomi nasional.'
+        },
+        {
+          q: '7. Apa hasil penting dari gugatan hukum Filipina di Mahkamah Arbitrase Permanen (PCA) Den Haag pada 12 Juli 2016 terkait sengketa Laut Filipina Barat?',
+          options: [
+            'A. Mahkamah menolak seluruh gugatan Filipina karena dianggap tidak memiliki wilayah laut',
+            'B. Mahkamah menegaskan klaim sembilan garis putus-putus tidak memiliki dasar hukum UNCLOS dan mengukuhkan hak ZEE Filipina',
+            'C. Mahkamah memerintahkan pembagian rata seluruh pulau Filipina kepada negara-negara tetangga',
+            'D. Mahkamah menetapkan Laut Filipina Barat berada di bawah administrasi militer Amerika Serikat'
+          ],
+          correct: 1,
+          explanation: 'Berdasarkan UNCLOS 1982, panel arbitrase di Den Haag memutuskan pada 12 Juli 2016 bahwa klaim historis sembilan garis putus-putus tidak sah secara hukum dan menegaskan hak berdaulat Filipina atas Zona Ekonomi Eksklusif (ZEE) di perairan baratnya.'
+        },
+        {
+          q: '8. Bagaimana ciri pergeseran kebijakan luar negeri Filipina pada masa pemerintahan Presiden Rodrigo Duterte (2016–2022)?',
+          options: [
+            'A. Memutus seluruh hubungan diplomatik dan perdagangan dengan Tiongkok selama enam tahun penuh',
+            'B. Mengurangi ketergantungan retoris pada Washington dan mendekat ke Beijing demi investasi infrastruktur',
+            'C. Mengajukan diri menjadi negara bagian baru Amerika Serikat di kawasan Pasifik',
+            'D. Menyerahkan kedaulatan Pulau Palawan kepada Mahkamah Internasional'
+          ],
+          correct: 1,
+          explanation: 'Presiden Rodrigo Duterte mengayunkan pendulum kebijakan luar negeri menjauh dari aliansi tradisional AS dan merangkul Tiongkok untuk menarik pendanaan proyek infrastruktur (Build, Build, Build).'
+        },
+        {
+          q: '9. Perbedaan mendasar antara perjanjian EDCA (2014, diperluas menjadi 9 lokasi pada 2023–2026) dengan sistem pangkalan militer era kolonial sebelum 1991 adalah...',
+          options: [
+            'A. Di bawah EDCA, pangkalan tetap berada di bawah komando militer Filipina dan hanya memberi akses rotasi/logistik sekutu',
+            'B. EDCA mengizinkan tentara asing memiliki hak milik permanen atas tanah di seluruh provinsi Filipina',
+            'C. EDCA hanya berlaku untuk kegiatan pariwisata sipil dan melarang latihan militer',
+            'D. Di bawah EDCA, bendera Filipina dilarang dikibarkan di dalam area pangkalan'
+          ],
+          correct: 0,
+          explanation: 'Sesuai Konstitusi 1987 yang melarang pangkalan asing permanen, EDCA hanya memberikan akses rotasi pasukan dan logistik di dalam pangkalan yang tetap dimiliki dan dikomandoi penuh oleh militer Filipina.'
+        },
+        {
+          q: '10. Mengapa posisi geografis Filipina kembali menjadi titik krusial dalam persaingan geopolitik Indo-Pasifik pada periode 2023–2026?',
+          options: [
+            'A. Karena Filipina terletak di jalur strategis Rantai Pulau Pertama (First Island Chain) yang menghadap Laut Filipina Barat dan Selat Taiwan',
+            'B. Karena Filipina merupakan satu-satunya negara di dunia yang memiliki terusan penghubung Samudra Atlantik dan Hindia',
+            'C. Karena seluruh wilayah Filipina berbatasan darat langsung dengan Eropa Timur',
+            'D. Karena Filipina telah keluar dari keanggotaan ASEAN dan PBB pada tahun 2024'
+          ],
+          correct: 0,
+          explanation: 'Terletak tepat di sepanjang Rantai Pulau Pertama (First Island Chain), wilayah utara Filipina berdekatan dengan Selat Taiwan sementara sisi baratnya menghadap Laut Filipina Barat, menjadikannya titik kunci arsitektur keamanan Indo-Pasifik hingga 2026.'
+        }
+      ];
+
+      // =======================================================================
+      // 3. FUNGSI INTERAKTIF UI (NAVIGASI TAB, BAGAN, TIMELINE, GRAFIK, KUIS)
+      // =======================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+        }, 3200);
+      }
+
+      // Pindah Halaman (4 Tab Utama)
+      function switchTab(targetName) {
+        playPaperFlipSound();
+
+        // Update tombol navigasi atas
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          if (btn.getAttribute('data-tab') === targetName) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        });
+
+        // Tampilkan panel halaman yang dipilih
+        document.querySelectorAll('.page-section').forEach((sec) => {
+          if (sec.id === 'section-' + targetName) {
+            sec.classList.add('is-active');
+          } else {
+            sec.classList.remove('is-active');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Pilih Kotak Bagan Alur 1.1
+      function selectFlowNode(idx) {
+        playStampSound();
+        document.querySelectorAll('[data-flow]').forEach((node) => {
+          const nodeIdx = Number(node.getAttribute('data-flow'));
+          if (nodeIdx === idx) {
+            node.classList.add('is-active');
+          } else {
+            node.classList.remove('is-active');
+          }
+        });
+
+        const item = flowNodesData[idx];
+        const panel = document.getElementById('flow-detail-panel');
+        if (panel && item) {
+          panel.innerHTML = `
+            <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-1">❖ ANALISIS TAHAPAN BAGAN:</div>
+            <h4 class="font-display font-bold text-base sm:text-lg text-[#2b1d12] mb-1">${item.title}</h4>
+            <p>${item.detail}</p>
+          `;
+        }
+      }
+
+      // Pilih Periode Linimasa
+      function selectTimeline(idx) {
+        playStampSound();
+        document.querySelectorAll('[data-timeline]').forEach((btn) => {
+          const btnIdx = Number(btn.getAttribute('data-timeline'));
+          if (btnIdx === idx) {
+            btn.className = 'tl-btn p-3 rounded-lg border-2 border-[#7a1c1c] bg-[#7a1c1c] text-[#f7efe0] font-display font-bold text-sm cursor-pointer';
+          } else {
+            btn.className = 'tl-btn p-3 rounded-lg border-2 border-[#2b1d12]/40 bg-[#efe2c6] hover:border-[#7a1c1c] text-[#2b1d12] font-display font-bold text-sm cursor-pointer';
+          }
+        });
+
+        const item = timelineItems[idx];
+        const panel = document.getElementById('timeline-panel');
+        if (panel && item) {
+          panel.innerHTML = `
+            <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-1">${item.period}</div>
+            <h4 class="font-display text-xl font-bold text-[#2b1d12] mb-2">${item.title}</h4>
+            <p class="text-sm sm:text-base text-[#4d3726] leading-relaxed mb-3">${item.summary}</p>
+            <div class="p-3 rounded bg-[#f7efe0] border-l-4 border-[#b8860b] text-xs sm:text-sm text-[#2b1d12]">
+              <strong>Catatan Dampak:</strong> ${item.impact}
+            </div>
+          `;
+        }
+      }
+
+      // Grafik Batang HTML/CSS Bawaan (100% Bebas Error CDN)
+      function renderNativeChart(mode) {
+        const container = document.getElementById('native-chart-container');
+        if (!container) return;
+
+        const years = ['1991', '1998', '2005', '2012', '2018', '2023', '2026*'];
+        if (mode === 'ekonomi') {
+          const ofw = [1.5, 4.9, 10.7, 21.4, 32.2, 37.2, 41.0];
+          const bpo = [0.1, 0.4, 2.4, 13.2, 24.5, 35.5, 42.5];
+          const maxVal = 45;
+
+          container.innerHTML = `
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold mb-4">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block bg-[#7a1c1c] rounded-xs"></span> Remitansi Pekerja Migran / OFW (Miliar USD)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block bg-[#b8860b] rounded-xs"></span> Pendapatan Industri BPO (Miliar USD)</span>
+            </div>
+            <div class="space-y-3">
+              ${years.map((yr, i) => `
+                <div>
+                  <div class="flex justify-between text-xs font-stamp mb-1">
+                    <span class="font-bold text-[#2b1d12]">Tahun ${yr}</span>
+                    <span class="text-[#4d3726]">OFW: $${ofw[i]}M | BPO: $${bpo[i]}M</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="w-full bg-[#efe2c6] rounded h-3 overflow-hidden border border-[#2b1d12]/20">
+                      <div class="bg-[#7a1c1c] h-full transition-all duration-500" style="width: ${(ofw[i] / maxVal) * 100}%"></div>
+                    </div>
+                    <div class="w-full bg-[#efe2c6] rounded h-3 overflow-hidden border border-[#2b1d12]/20">
+                      <div class="bg-[#b8860b] h-full transition-all duration-500" style="width: ${(bpo[i] / maxVal) * 100}%"></div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          const defense = [0.95, 1.15, 1.35, 2.85, 3.65, 5.10, 6.20];
+          const maxDef = 7;
+          container.innerHTML = `
+            <div class="flex items-center gap-2 text-xs font-bold mb-4">
+              <span class="w-3 h-3 inline-block bg-[#2b1d12] rounded-xs"></span>
+              <span>Anggaran Pertahanan &amp; Modernisasi AFP (Miliar USD)</span>
+            </div>
+            <div class="space-y-3">
+              ${years.map((yr, i) => `
+                <div>
+                  <div class="flex justify-between text-xs font-stamp mb-1">
+                    <span class="font-bold text-[#2b1d12]">Tahun ${yr}</span>
+                    <span class="text-[#7a1c1c] font-bold">$${defense[i].toFixed(2)} Miliar USD</span>
+                  </div>
+                  <div class="w-full bg-[#efe2c6] rounded h-4 overflow-hidden border border-[#2b1d12]/20">
+                    <div class="bg-[#2b1d12] h-full transition-all duration-500" style="width: ${(defense[i] / maxDef) * 100}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // Modal Berkas (Tokoh, Kasus, Dokumentasi)
+      function openArchiveModal(tag, title, meta, bodyHtml) {
+        playChimeSound(true);
+        document.getElementById('modal-tag').textContent = tag;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-meta').textContent = meta;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        document.getElementById('archive-modal').classList.remove('hidden');
+      }
+
+      function closeArchiveModal() {
+        playStampSound();
+        document.getElementById('archive-modal').classList.add('hidden');
+      }
+
+      // Kuis 10 Soal + Pembahasan Otomatis
+      let quizAnswered = {};
+      let quizScore = 0;
+
+      function renderQuiz() {
+        const listEl = document.getElementById('quiz-list');
+        const summaryEl = document.getElementById('quiz-summary');
+        const badgeEl = document.getElementById('quiz-score-badge');
+        if (!listEl) return;
+
+        quizAnswered = {};
+        quizScore = 0;
+        if (badgeEl) badgeEl.textContent = `SKOR: 0 / ${quizQuestions.length}`;
+        if (summaryEl) summaryEl.classList.add('hidden');
+
+        listEl.innerHTML = quizQuestions.map((item, qIdx) => `
+          <div class="p-4 sm:p-5 rounded-lg bg-[#f7efe0] border border-[#2b1d12]/35">
+            <p class="font-bold text-base sm:text-lg text-[#2b1d12] mb-3 leading-snug">${item.q}</p>
+            <div class="grid grid-cols-1 gap-2 text-sm sm:text-base">
+              ${item.options.map((opt, optIdx) => `
+                <button
+                  type="button"
+                  data-qidx="${qIdx}"
+                  data-optidx="${optIdx}"
+                  class="quiz-choice-btn text-left p-3 rounded border border-[#2b1d12]/40 bg-[#efe2c6] hover:bg-[#dfcca3] transition leading-snug cursor-pointer"
+                >
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div id="quiz-exp-${qIdx}" class="hidden mt-3.5 p-3.5 rounded border-l-4 text-sm sm:text-base leading-relaxed"></div>
+          </div>
+        `).join('');
+      }
+
+      function handleQuizClick(qIdx, selectedIdx, clickedBtn) {
+        if (quizAnswered[qIdx]) return;
+        quizAnswered[qIdx] = true;
+
+        const question = quizQuestions[qIdx];
+        const isCorrect = selectedIdx === question.correct;
+        const expBox = document.getElementById('quiz-exp-' + qIdx);
+
+        // Tandai semua opsi pada soal ini
+        document.querySelectorAll(`.quiz-choice-btn[data-qidx="${qIdx}"]`).forEach((btn) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-[#dfcca3]', 'cursor-pointer');
+          const idx = Number(btn.getAttribute('data-optidx'));
+          if (idx === question.correct) {
+            btn.classList.remove('bg-[#efe2c6]', 'border-[#2b1d12]/40');
+            btn.classList.add('bg-green-900', 'text-[#f7efe0]', 'border-green-950', 'font-bold');
+          }
+        });
+
+        if (isCorrect) {
+          quizScore++;
+          playChimeSound(true);
+          expBox.className = 'mt-3.5 p-3.5 rounded border-l-4 border-green-800 bg-green-950/10 text-[#2b1d12] text-sm sm:text-base leading-relaxed';
+          expBox.innerHTML = `
+            <div class="font-stamp text-xs text-green-900 font-bold mb-1">✓ JAWABAN TEPAT — PEMBAHASAN ARSIP:</div>
+            <p>${question.explanation}</p>
+          `;
+          showToast(`Soal #${qIdx + 1} Benar! Baca pembahasan di bawah soal.`);
+        } else {
+          playChimeSound(false);
+          clickedBtn.classList.remove('bg-[#efe2c6]', 'border-[#2b1d12]/40');
+          clickedBtn.classList.add('bg-[#7a1c1c]', 'text-[#f7efe0]', 'border-[#541111]', 'font-bold');
+          expBox.className = 'mt-3.5 p-3.5 rounded border-l-4 border-[#7a1c1c] bg-[#7a1c1c]/10 text-[#2b1d12] text-sm sm:text-base leading-relaxed';
+          expBox.innerHTML = `
+            <div class="font-stamp text-xs text-[#7a1c1c] font-bold mb-1">✗ KURANG TEPAT (KUNCI: ${question.options[question.correct].slice(0, 2)}) — PEMBAHASAN ARSIP:</div>
+            <p>${question.explanation}</p>
+          `;
+          showToast(`Soal #${qIdx + 1} Kurang Tepat. Lihat pembahasan ulang.`);
+        }
+
+        document.getElementById('quiz-score-badge').textContent = `SKOR: ${quizScore} / ${quizQuestions.length}`;
+
+        if (Object.keys(quizAnswered).length === quizQuestions.length) {
+          const summaryEl = document.getElementById('quiz-summary');
+          const finalTitle = document.getElementById('quiz-final-title');
+          const finalDesc = document.getElementById('quiz-final-desc');
+          const pct = Math.round((quizScore / quizQuestions.length) * 100);
+
+          let predikat = 'Kurator Arsip Pemula';
+          if (pct >= 80) predikat = 'Ahli Geopolitik & Sejarah Filipina';
+          else if (pct >= 60) predikat = 'Peneliti Arsip Sejarah Madya';
+
+          finalTitle.textContent = `Skor Akhir Anda: ${quizScore} dari ${quizQuestions.length} Soal (${pct}%)`;
+          finalDesc.textContent = `Predikat: ${predikat}. Seluruh pembahasan sejarah Filipina (1991–2026) telah terbuka untuk dipelajari kembali.`;
+          summaryEl.classList.remove('hidden');
+        }
+      }
+
+      // =======================================================================
+      // 4. EVENT DELEGATION TERPUSAT (SEMUA TOMBOL PASTI BISA DIPENCET)
+      // =======================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        // Render konten awal
+        selectFlowNode(0);
+        selectTimeline(0);
+        renderNativeChart('ekonomi');
+        renderQuiz();
+
+        // Delegasi klik global untuk seluruh elemen interaktif
+        document.body.addEventListener('click', (event) => {
+          // 1. Tombol Toggle Suara
+          const soundBtn = event.target.closest('#btn-sound-toggle');
+          if (soundBtn) {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-text').textContent = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+            if (soundEnabled) playStampSound();
+            showToast(soundEnabled ? 'Efek suara arsip diaktifkan.' : 'Efek suara dimatikan.');
+            return;
+          }
+
+          // 2. Tombol Navigasi Tab (4 Bagian Utama & Tombol Lanjut/Kembali)
+          const tabBtn = event.target.closest('[data-tab]');
+          if (tabBtn) {
+            switchTab(tabBtn.getAttribute('data-tab'));
+            return;
+          }
+
+          // 3. Node Bagan Alur 1.1
+          const flowBtn = event.target.closest('[data-flow]');
+          if (flowBtn) {
+            selectFlowNode(Number(flowBtn.getAttribute('data-flow')));
+            return;
+          }
+
+          // 4. Tombol Linimasa
+          const tlBtn = event.target.closest('[data-timeline]');
+          if (tlBtn) {
+            selectTimeline(Number(tlBtn.getAttribute('data-timeline')));
+            return;
+          }
+
+          // 5. Tombol Mode Grafik
+          const chartBtn = event.target.closest('[data-chart]');
+          if (chartBtn) {
+            playStampSound();
+            const mode = chartBtn.getAttribute('data-chart');
+            document.querySelectorAll('.chart-mode-btn').forEach((b) => {
+              if (b.getAttribute('data-chart') === mode) {
+                b.className = 'chart-mode-btn px-3 py-1.5 rounded text-xs font-bold bg-[#7a1c1c] text-[#f7efe0] border border-[#7a1c1c] cursor-pointer';
+              } else {
+                b.className = 'chart-mode-btn px-3 py-1.5 rounded text-xs font-bold bg-[#f7efe0] text-[#2b1d12] border border-[#2b1d12]/40 hover:border-[#7a1c1c] cursor-pointer';
+              }
+            });
+            renderNativeChart(mode);
+            return;
+          }
+
+          // 6. Tombol Berkas Tokoh Penting
+          const figBtn = event.target.closest('[data-figure]');
+          if (figBtn) {
+            const fig = figuresData[Number(figBtn.getAttribute('data-figure'))];
+            if (fig) openArchiveModal(fig.tag, fig.name, fig.meta, fig.body);
+            return;
+          }
+
+          // 7. Tombol Berkas Studi Kasus
+          const caseBtn = event.target.closest('[data-case]');
+          if (caseBtn) {
+            const cs = casesData[Number(caseBtn.getAttribute('data-case'))];
+            if (cs) openArchiveModal(cs.tag, cs.title, cs.meta, cs.body);
+            return;
+          }
+
+          // 8. Tombol Berkas Dokumentasi Arsip
+          const docBtn = event.target.closest('[data-doc]');
+          if (docBtn) {
+            const doc = docsData[Number(docBtn.getAttribute('data-doc'))];
+            if (doc) openArchiveModal(doc.tag, doc.title, doc.meta, doc.body);
+            return;
+          }
+
+          // 9. Pilihan Jawaban Kuis
+          const quizChoice = event.target.closest('.quiz-choice-btn');
+          if (quizChoice) {
+            const qIdx = Number(quizChoice.getAttribute('data-qidx'));
+            const optIdx = Number(quizChoice.getAttribute('data-optidx'));
+            handleQuizClick(qIdx, optIdx, quizChoice);
+            return;
+          }
+
+          // 10. Tombol Ulang Kuis
+          if (event.target.closest('#btn-reset-quiz') || event.target.closest('#btn-reset-quiz-bottom')) {
+            playStampSound();
+            renderQuiz();
+            showToast('Kuis diulang! Silakan jawab kembali 10 soal yang tersedia.');
+            return;
+          }
+
+          // 11. Tutup Modal (Tombol X atau klik latar luar modal)
+          if (event.target.closest('#btn-close-modal') || event.target.id === 'archive-modal') {
+            closeArchiveModal();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
